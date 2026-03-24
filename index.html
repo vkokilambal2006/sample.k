@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Online Quiz System</title>
+<link rel="stylesheet" href="style.css">
+
+<script>
+
+function startQuiz(){
+
+// hide registration form
+document.getElementById("register").style.display="none";
+
+// show quiz
+document.getElementById("quizPage").style.display="block";
+
+// start timer
+startTimer();
+}
+
+
+var time = 60;
+
+function startTimer(){
+
+var timer=setInterval(function(){
+
+time--;
+
+document.getElementById("timer").innerHTML="Time Left: "+time;
+
+if(time<=0){
+clearInterval(timer);
+submitQuiz();
+}
+
+},1000);
+
+}
+
+
+function submitQuiz(){
+
+var score=0;
+
+var answers={
+q1:"a",
+q2:"b",
+q3:"c"
+};
+
+var form=document.forms["quizForm"];
+
+for(var q in answers){
+
+var userAnswer=form[q].value;
+
+if(userAnswer==answers[q]){
+score++;
+}
+
+}
+
+document.getElementById("result").innerHTML=
+"Your Score: "+score+" / 3";
+
+}
+
+</script>
+
+<body>
+
+<!-- Registration Form -->
+
+<div id="register" class="container">
+
+<h2>Student Registration</h2>
+
+<form onsubmit="startQuiz(); return false;">
+
+<head>
+        <title>Registration</title>
+        
+    </head>
+    <body>
+        <center>
+            <form>
+                Name:<input type="name"><br><br>
+                Register number:<input type="reg no"><br><br>
+                Class and department:<input type="c & d"><br><br>
+                subject:<input type="sub"><br><br>
+                <input type="submit" value="Register">
+
+            </form>
+           
+        </center>
+    </body>
+
+</form>
+
+</div>
+
+
+<!-- Quiz Page -->
+
+<div id="quizPage" class="container" style="display:none;">
+
+<h1>Online Quiz</h1>
+
+<div id="timer">Time Left: 60</div>
+
+<form id="quizForm">
+
+<div class="question">
+
+<p>1. What does HTML stand for?</p>
+
+<label><input type="radio" name="q1" value="a"> Hyper Text Markup Language</label><br>
+<label><input type="radio" name="q1" value="b"> High Text Machine Language</label><br>
+<label><input type="radio" name="q1" value="c"> Hyper Tool Multi Language</label><br>
+<label><input type="radio" name="q1" value="d"> None</label>
+
+</div>
+
+
+<div class="question">
+
+<p>2. Which language is used for styling web pages?</p>
+
+<label><input type="radio" name="q2" value="a"> HTML</label><br>
+<label><input type="radio" name="q2" value="b"> CSS</label><br>
+<label><input type="radio" name="q2" value="c"> Python</label><br>
+<label><input type="radio" name="q2" value="d"> Java</label>
+
+</div>
+
+
+<div class="question">
+
+<p>3. Which language is used for web interactivity?</p>
+
+<label><input type="radio" name="q3" value="a"> CSS</label><br>
+<label><input type="radio" name="q3" value="b"> HTML</label><br>
+<label><input type="radio" name="q3" value="c"> JavaScript</label><br>
+<label><input type="radio" name="q3" value="d"> C++</label>
+
+</div>
+
+<br>
+
+<button type="button" onclick="submitQuiz()">Submit Quiz</button>
+
+</form>
+
+<h2 id="result"></h2>
+
+</div>
+
+</body>
+</html>
